@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NovaSmile — Dental Studio Futurista Clean</title>
+  <meta name="description" content="NovaSmile Dental Studio — Odontología estética y avanzada. Reserva cita en línea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #eaf6ff;
+      --panel: #ffffff;
+      --accent: #38c8ff;
+      --accent-2: #6aa3ff;
+      --muted: #657b94;
+      --text: #042033;
+      --shadow: 0 20px 60px rgba(6,24,48,0.08);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+
+    html,body {
+      height:100%;
+      margin:0;
+      font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+      background: linear-gradient(180deg,var(--bg),#f3fbff);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .nav {
+      width: min(1200px,96%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(56,200,255,0.1);
+      color: var(--accent);
+    }
+
+    nav a.cta {
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color: white;
+    }
+
+    main {
+      padding-top: 110px;
+    }
+
+    .wrap {
+      width: min(1200px,94%);
+      margin: 0 auto;
+    }
+
+    section.card {
+      background: var(--panel);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(6,24,48,0.04);
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 90px 18px;
+      background: linear-gradient(180deg,#fafdff00,#e9f6ff);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 420px;
+      height: 420px;
+      background: url("logodentista.jpg") center/contain no-repeat;
+      opacity: 0.07;
+      transform: translate(-50%, -50%);
+      filter: blur(1px);
+    }
+
+    .hero * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background: linear-gradient(90deg,#cfeeff,#def3ff);
+      color:#1b7ba3;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    h1 {
+      font-size:clamp(32px,5vw,48px);
+      margin:6px 0 12px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    p.lead {
+      color:var(--muted);
+      margin:0 auto 18px;
+      max-width:480px;
+      font-size:18px;
+      line-height:1.5;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 14px;
+    }
+
+    .member {
+      background: linear-gradient(180deg,#fff,#f5fbff);
+      padding: 22px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(6,24,48,0.05);
+      box-shadow: var(--shadow);
+    }
+
+    .member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .member strong {
+      display: block;
+      text-align: center;
+    }
+
+    .field {position:relative;margin-bottom:12px;}
+
+    .field input,
+    .field textarea,
+    .field select {
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(6,24,48,0.06);
+      background:transparent;
+      color:var(--text);
+      outline:none;
+    }
+
+    .float-label {
+      position:absolute;
+      left:14px;
+      top:12px;
+      pointer-events:none;
+      color:var(--muted);
+      transform-origin:left top;
+      transition:all .18s ease;
+    }
+
+    .field input:focus + .float-label, 
+    .field input:not(:placeholder-shown) + .float-label,
+    .field select:focus + .float-label, 
+    .field select:not([value=""]) + .float-label {
+      transform:translateY(-20px) scale(.86);
+      color:var(--accent);
+    }
+
+    button {
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    iframe {
+      border-radius: 12px;
+      width: 100%;
+      height: 450px;
+    }
+
+    .carrusel-container{width:100%;overflow:hidden;border-radius:12px;margin-top:20px;position:relative}
+    .carrusel{display:flex;width:600%;transition: margin-left .6s ease;} /* ← ACTUALIZADO A 600% */
+    .carrusel img{width:100%;height:260px;object-fit:cover}
+
+    .btn-carrusel{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:#ffffffa6;
+      border:none;
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      font-size:18px;
+      cursor:pointer;
+      font-weight:bold;
+      backdrop-filter:blur(4px);
+    }
+    #prev{left:10px;}
+    #next{right:10px;}
+
+    @media(max-width:520px){nav ul{display:none}}
+  </style>
+</head>
+<body>
+
+<header data-aos="fade-down">
+  <div class="nav">
+    <div class="brand">
+      <img src="logodentista.jpg" class="logo">
+      <div>
+        <div style="font-weight:800">Happy Dent</div>
+        <div style="font-size:12px;color:var(--muted)">Dental Studio • bienestar al alcance de tu mano</div>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#mision">Misión</a></li>
+        <li><a href="#vision">Visión</a></li>
+        <li><a href="#valores">Valores</a></li>
+        <li><a href="#reserva" class="cta">Reservar</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="inicio" data-aos="fade-up">
+    <h1>HAPPY DENT</h1>
+    <p class="lead">NUTRICIÓN Y BIENESTAR AL ALCANCE DE TU SONRISA.</p>
+  </section>
+
+<center> <!-- EQUIPO --><center/>
+  <section class="card" id="equipo" data-aos="fade-up">
+    <h2>Equipo Profesional</h2>
+    <div class="team-list">
+
+      <div class="member" data-aos="zoom-in">
+        <img src="lyon.jpg">
+        <strong>Arturo González de Santiago</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+      <div class="member" data-aos="zoom-in">
+        <img src="laloo.jpg">
+        <strong>Eduardo Pérez Martínez</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+      <div class="member" data-aos="zoom-in">
+        <img src="eve.jpg">
+        <strong>Evelin Alejandra Ramírez León</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+      <div class="member" data-aos="zoom-in">
+        <img src="moni.jpg">
+        <strong>Monica Leticia Garduño Sánchez</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+      <div class="member" data-aos="zoom-in">
+        <img src="lalooo.jpg">
+        <strong>Jose Alberto Herrera</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+      <div class="member" data-aos="zoom-in">
+        <img src="glasss.jpg">
+        <strong>Gladis Utrera Cortes</strong><br>
+        <small>Dentista General</small>
+      </div>
+
+    </div>
+  </section>
+
+  <center> <!-- Concepto General de happy dental --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Concepto General de Happy Dental</h2>
+    <p>
+      Es un proyecto que busca transformar la percepción de la atención odontológica,
+haciéndola más cálida, accesible y emocionalmente positiva.
+    </p>
+  </section>
+  
+  <center>  <!-- UBICACIÓN --><center/>
+  <section class="card" id="ubicacion" data-aos="fade-up">
+      <h2>Ubicación</h2>
+      <p>Encuéntranos en LAPTOWN LINDAVISTA:</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m11!1m3!1d126.8637920945285!2d-99.12591689999999!3d19.500649199999998!2m2!1f354.37977551464763!2f45!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x85d1f9be5a1fc35d%3A0xc4cc8201b1018685!2sLAPTOWN%20LINDAVISTA!5e1!3m2!1ses-419!2smx!4v1762034698757!5m2!1ses-419!2smx" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+<section class="card" id="recorrido" data-aos="fade-up">
+  <h2>Recorrido visual del consultorio</h2>
+  <p>Echa un vistazo a nuestras instalaciones cómodas, modernas y diseñadas para tu tranquilidad.</p>
+
+  <div class="contenedor-general">
+    <button id="btn-izquierda" class="btn-carrusel">&#10094;</button>
+
+    <div class="ventana-carrusel">
+      <div class="carrusel" id="carrusel">
+        <img src="prueba.jpg" alt="Consultorio dental 1">
+        <img src="prueba1.jpg" alt="Consultorio dental 2">
+        <img src="prueba2.jpg" alt="Consultorio dental 3">
+        <img src="prueba3.jpg" alt="Consultorio dental 4">
+        <img src="plano.jpg" alt="Consultorio dental 5">
+        <img src="plano1.jpg" alt="Consultorio dental 6">
+      </div>
+    </div>
+
+    <button id="btn-derecha" class="btn-carrusel">&#10095;</button>
+  </div>
+</section>
+
+<style>
+.ventana-carrusel{
+  width:600%;
+  overflow:hidden;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+.carrusel{
+  display:flex;
+  width:600%;
+  transition: margin-left .6s ease;
+}
+
+/* ✅ CORRECCIÓN IMPORTANTE — cada imagen debe medir exactamente 1/6 del carrusel */
+.carrusel img{
+  width:16.6666%;
+  height:260px;
+  object-fit:cover;
+}
+
+.contenedor-general{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.btn-carrusel{
+  position:absolute;
+  background:#09f;
+  border:none;
+  color:white;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:50%;
+  font-size:20px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:10;
+}
+
+#btn-izquierda{ left:5px; }
+#btn-derecha{ right:5px; }
+</style>
+
+<script>
+let posicion = 0;
+
+const carrusel = document.getElementById("carrusel");
+const btnDerecha = document.getElementById("btn-derecha");
+const btnIzquierda = document.getElementById("btn-izquierda");
+
+btnDerecha.addEventListener("click", () => {
+  if(posicion > -500){
+    posicion -= 100;
+    carrusel.style.marginLeft = posicion + "%";
+  }
+});
+
+btnIzquierda.addEventListener("click", () => {
+  if(posicion < 0){
+    posicion += 100;
+    carrusel.style.marginLeft = posicion + "%";
+  }
+});
+</script>
+
+</main>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:900,easing:'ease-in-out',once:true});
+
+let i = 0;
+const slider = document.getElementById("slider");
+const next = document.getElementById("next");
+const prev = document.getElementById("prev");
+
+next.onclick = ()=>{ i = (i<5 ? i+1 : 0); slider.style.marginLeft = `-${i*100}%`; };
+prev.onclick = ()=>{ i = (i>0 ? i-1 : 5); slider.style.marginLeft = `-${i*100}%`; };
+
+
+// 🔥 WhatsApp integrado
+document.getElementById("formReserva").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let nombre = document.getElementById("nombre").value;
+  let correo = document.getElementById("correo").value;
+  let servicio = document.getElementById("servicio").value;
+
+  let mensaje = `Hola, quiero reservar una cita.%0A
+*Nombre:* ${nombre}%0A
+*Correo:* ${correo}%0A
+*Servicio:* ${servicio}`;
+
+  window.open(`https://wa.me/527297382198?text=${mensaje}`, "_blank");
+});
+</script>
+
+  <center> <!-- MISIÓN --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Misión</h2>
+    <p>
+      Ser reconocidos como el centro líder en el cuidado de la salud integral, 
+      donde la excelencia en el bienestar bucal y la nutrición avanzada convergen 
+      para transformar positivamente la calidad de vida de nuestros pacientes, 
+      a un precio accesible.
+    </p>
+  </section>
+  
+  <center> <!-- Proposito, objetivo y dirección --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Proposito, objetivo y dirección "la salud bucal y la nutrición</h2>
+    <p>
+      Ambas son escenciales para el bienestar general. Existimos para brindar
+      salud completa, bienestar integral y accesibilidad para todos. 
+    </p>
+  </section>
+
+    <center> <!-- Objetivos --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Objetivos</h2>
+    <ul>
+      <li>Lidrerazgo en salud integral</li>
+      <li>Excelencia en bienestar bucal</li> 
+      <li>Integración de nutrición avanzada</li>
+      <li>Impacto positivo en la calidad de vida</li>
+      <li>Accesibilidad Económica</li>  
+    </ul>
+  </section>
+
+  <!-- VISIÓN -->
+  <section class="card" id="vision" data-aos="fade-up">
+    <h2>Visión</h2>
+    <p>
+      Convertirnos en un referente en atención odontológica y nutricional, accesible y de calidad, 
+      comprometidos con brindar servicios profesionales a personas de todos los niveles económicos, 
+      especialmente a quienes enfrentan mayores dificultades para acceder a la salud bucal y nutricional
+    </p>
+  </section>
+
+  <!-- VALORES --> 
+  <section class="card" id="valores" data-aos="fade-up">
+    <h2>Valores</h2>
+    <ul>
+      <li>Ética</li>
+      <li>Responsabilidad</li>
+      <li>Compromiso</li>
+      <li>Empatía y Respeto</li>
+    </ul>
+  </section>
+
+  <center> <!-- Nuestra marca --> </center>
+<section class="card" id="mision" data-aos="fade-up">
+    <h2>Simbolo</h2>
+    <p>LA INTERACCION DE ESTOS DOS SIMBOLIZA LA SALUD DENTAL Y LA SALUD NUTRICIONAL
+        QUE ES LO QUE BUSCA PROMOVER LA CLINICA 
+    </p>
+    <h2>Paleta de colores</h2>
+    <ul>
+       <li>AZUL: Confianza, profesionalismo y seguridad</li>  
+       <li>VERDE: Bienestar, salud y frescura</li>
+       <li>BLANCO: Pureza, limpieza y claridad</li>
+    </ul>
+    <h2>Slogan</h2>
+    <p>”Sonrisa y bienestar a tu alcance”
+    </p>
+  </section>
+
+  <center> <!-- FORMULARIO --> </center>
+  <section class="card" id="reserva" data-aos="fade-up">
+    <h2>Reserva rápida</h2>
+    <p>Elige el servicio y deja tus datos — te contactaremos por WhatsApp para confirmar tu cita.</p>
+
+    <form id="formReserva">
+      <div class="field">
+        <input id="nombre" placeholder=" " required>
+        <label class="float-label">Nombre completo</label>
+      </div>
+
+      <div class="field">
+        <select id="servicio" required>
+          <option value="">Selecciona servicio</option>
+          <option>Consultas de odontología inicial</option>
+          <option>Consulta nutricional</option>
+          <option>Limpieza dental</option>
+          <option>Resinas</option>
+          <option>Incrustaciones</option>
+          <option>Coronas</option>
+          <option>Removibles y prostodoncia</option>
+          <option>Cirugías</option>
+        </select>
+        <label class="float-label">Servicio</label>
+      </div>
+
+      <button type="submit">Reservar cita</button>
+    </form>
+  </section>
+  
+  <script>
+document.getElementById("formReserva").addEventListener("submit", function(e) {
+  e.preventDefault(); // Evita recargar la página
+
+  const nombre = document.getElementById("nombre").value;
+  const servicio = document.getElementById("servicio").value;
+
+  const mensaje = `Hola, quiero reservar una cita.%0A%0ANombre: ${nombre}%0AServicio: ${servicio}`;
+
+  // Número al que se enviará el mensaje
+  const numero = "7297382198";
+
+  // Redirección a WhatsApp
+  window.location.href = `https://wa.me/52${numero}?text=${mensaje}`;
+});
+</script>
+
+  <center> <!-- permisos y tramites --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Tramites y permisos necesarios</h2>
+    <p>Registro Federal de Contribuyentes (RFC)
+Licencia de Uso de Suelo
+Aviso de Funcionamiento y de Responsable Sanitario
+Programa Interno de Protección Civil
+Aviso de Privacidad
+    </p>
+    <h2>Normas aplicables</h2>
+    <p>NOM-005-SSA3-2018: Requisitos mínimos de infraestructura y equipamiento de establecimientos para atención médica de pacientes ambulatorios.
+NOM-016-SSA3-2012: Características mínimas de infraestructura y equipamiento de hospitales y consultorios de atención médica especializada.
+NOM-004-SSA3-2012: Del Expediente Clínico, que regula el manejo de los registros de pacientes.
+NOM-087-SEMARNAT-SSA1-2002: Regula el manejo de Residuos Peligrosos Biológico-Infecciosos (RPBI), que incluye instrumental y material contaminado.</p>
+  </section>
+
+  <center> <!-- permisos y tramites --> </center>
+  <<section id="permisos" class="card">
+    <h2>Permisos y Trámites</h2>
+    <img src="sat.jpg" alt="SAT" style="width:100%;border-radius:12px;">
+    <p>
+        Aquí podrás encontrar la información necesaria sobre los permisos y trámites 
+        requeridos para operar de forma legal y adecuada.
+    </p>
+</section>
+
+  <center> <!-- Avisos de funcionamiento diapositiva 14 --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>AVISOS DE FUNCIONAMIENTO ANTE COFEPRIS/RESPONSABLE SANITARIO</h2>
+    <p>
+    </p>
+  </section>
+
+  <center> <!-- Licencias de uso de suelo y protección civil --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Licencias de uso de suelo</h2>
+    <p>Permite operar legalmente como clínica, así mismo evita multas y clausuras. 
+        Es requisito para otros permisos, da confianza y profesionalismo.
+    </p>
+    <h2>Protección civil</h2>
+    <p>Garantiza que el consultorio sea seguro, previne accidentes y protege a pacientes, evita sanciones.
+    </p>
+  </section>
+
+  <center> <!-- Infraestructura y equipamento --> </center>
+  <section class="card" id="mision" data-aos="fade-up">
+    <h2>Recepción</h2>
+    <p>
+Espacio para recibir a los pacientes.
+Escritorio y sillas para el personal administrativo.
+Área de espera confortable.
+    </p>
+    <h2>Consultorio</h2>
+    <p>Sala de tratamiento con espacio suficiente para maniobras.
+Ventilación y buena iluminación, preferiblemente natural.
+Acceso a agua potable y desagües.</p>
+    <h2>Áreas sanitarias</h2>
+    <p>Baño para pacientes y empleados, con medidas de higiene adecuadas.
+Lavabo adicional en el área de tratamiento para lavado de manos.</p>
+    <h2>Almacenamiento</h2>
+    <p>Estantes y gabinetes para guardar materiales odontológicos, equipos y fármacos.</p>
+  </section>
+
+  <center> <!-- Lista de equipo indispensable --> </center>
+   <section class="card" id="recorrido" data-aos="fade-up">
+  <h2>Equipo indispensable</h2>
+
+  <div class="carrusel-container" style="
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 12px;
+  ">
+    
+    <!-- Botones del carrusel -->
+    <button id="prev-equipo" class="btn-carrusel" style="
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      border: none;
+      font-size: 28px;
+      padding: 5px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    ">‹</button>
+
+    <button id="next-equipo" class="btn-carrusel" style="
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      border: none;
+      font-size: 28px;
+      padding: 5px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    ">›</button>
+
+    <!-- Carrusel -->
+    <div id="slider-equipo" style="
+      display: flex;
+      transition: transform 0.4s ease-in-out;
+      width: 100%;
+    ">
+      <img src="equip3.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+      <img src="equip2.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+      <img src="equip1.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+    </div>
+
+  </div>
+</section>
+
+  <center> <!-- plan de finanzas --> </center>
+   <section class="card" id="recorrido" data-aos="fade-up">
+  <h2>plan de finanzas</h2>
+
+  <div class="carrusel-container" style="
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 12px;
+  ">
+    
+    <!-- Botones del carrusel -->
+    <button id="prev-finanzas" class="btn-carrusel" style="
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      border: none;
+      font-size: 28px;
+      padding: 5px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    ">‹</button>
+
+    <button id="next-finanzas" class="btn-carrusel" style="
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      border: none;
+      font-size: 28px;
+      padding: 5px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    ">›</button>
+
+    <!-- Carrusel -->
+    <div id="slider-finanzas" style="
+      display: flex;
+      transition: transform 0.4s ease-in-out;
+      width: 100%;
+    ">
+      <img src="cuadro1.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+      <img src="cuadro2.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+      <img src="cuadro3.jpg" style="width:100%; flex-shrink:0; object-fit: contain;">
+    </div>
+
+  </div>
+</section>
+
+<script>
+let index2 = 0;
+const slider2 = document.getElementById("slider");
+const totalSlides2 = slider2.children.length;
+
+document.getElementById("next").onclick = () => {
+  index2 = (index2 + 1) % totalSlides2;
+  slider2.style.transform = `translateX(-${index2 * 100}%)`;
+};
+
+document.getElementById("prev").onclick = () => {
+  index2 = (index2 - 1 + totalSlides2) % totalSlides2;
+  slider2.style.transform = `translateX(-${index2 * 100}%)`;
+};
+</script>
+
+<script>
+function iniciarCarrusel(prevId, nextId, sliderId) {
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  const slider = document.getElementById(sliderId);
+
+  let index = 0;
+
+  nextBtn.addEventListener("click", () => {
+    index = (index + 1) % slider.children.length;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  });
+
+  prevBtn.addEventListener("click", () => {
+    index = (index - 1 + slider.children.length) % slider.children.length;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  });
+}
+
+// ACTIVAR TODOS LOS CARRUSELES
+iniciarCarrusel("prev-finanzas", "next-finanzas", "slider-finanzas");
+iniciarCarrusel("prev-equipo", "next-equipo", "slider-equipo");
+// si tienes más carruseles, solo duplica esta línea cambiando IDs
+</script>
+
+</body>
+</html>
